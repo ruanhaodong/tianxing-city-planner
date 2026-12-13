@@ -16,7 +16,7 @@ try {
     errors.push(e.message);
   });
   page.setDefaultTimeout(12000);
-  await page.goto(pathToFileURL("dist/城舆.html").href);
+  await page.goto(pathToFileURL("dist/城舆.html").href + "#growth");
   const click = (name) =>
     page.getByRole("button", { name, exact: true }).click();
   const wait = async () => {

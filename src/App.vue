@@ -15,7 +15,7 @@ import {
 import { audit } from "./check";
 import "./style.css";
 function back() {
-  location.hash = "";
+  location.hash = "growth";
   location.reload();
 }
 const keys = Object.keys(names) as Kind[];

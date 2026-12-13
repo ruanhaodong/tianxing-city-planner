@@ -157,6 +157,7 @@ export function travel(
   hard?: Uint8Array,
   bridge = true,
   perimeter?: { mask: Uint8Array; doors: number[] },
+  extra?: Float32Array,
 ) {
   const prev = new Int32Array(N).fill(-1),
     cost = new Float64Array(N).fill(Infinity);
@@ -227,7 +228,8 @@ export function travel(
       const effort = crossing
         ? 3.25
         : 1 + 18 * grade * grade + t.wet[j] * 0.65 + t.timber[j] * 0.12;
-      const a = cost[i] + d * effort * (network?.[j] ? 0.54 : 1);
+      const a =
+        cost[i] + d * (effort * (network?.[j] ? 0.54 : 1) + (extra?.[j] ?? 0));
       if (a < cost[j]) {
         prev[j] = i;
         cost[j] = a;

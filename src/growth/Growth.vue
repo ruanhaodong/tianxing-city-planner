@@ -136,6 +136,10 @@ function rebuild(change = false) {
   }, 45);
 }
 onMounted(() => rebuild());
+function locationRegion() {
+  location.hash = "";
+  location.reload();
+}
 function locationClassic() {
   location.hash = "classic";
   location.reload();
@@ -231,6 +235,7 @@ function scale(f: number, e?: WheelEvent) {
   <div class="atlas">
     <header>
       <strong><i>城</i> 城舆</strong><span>聚落演化</span><em></em>
+      <a href="#" @click.prevent="locationRegion">区域规划</a>
       <a href="#classic" @click.prevent="locationClassic">原版布局</a
       ><input
         hidden
@@ -331,9 +336,7 @@ function scale(f: number, e?: WheelEvent) {
           <strong>{{ site.name }}</strong>
           <p>{{ site.why }}</p>
           <div class="details">
-            标高 {{ town.m.t.z[site.cell].toFixed(1) }} m　·　{{
-              local.length
-            }}
+            标高 {{ town.m.t.z[site.cell].toFixed(1) }} m　·　{{ local.length }}
             栋建筑
           </div>
           <div v-if="house" class="details">

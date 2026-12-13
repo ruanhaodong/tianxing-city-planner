@@ -10,7 +10,8 @@
     "generate": "node --import tsx scripts/generate.ts",
     "test:ui": "node scripts/preview.mjs",
     "growth": "node --import tsx scripts/growth.ts",
-    "test:growth-ui": "node scripts/check-growth.mjs"
+    "test:growth-ui": "node scripts/check-growth.mjs",
+    "test:region-ui": "node scripts/check-region.mjs"
   },
   "dependencies": {
     "@xmldom/xmldom": "0.9.12",

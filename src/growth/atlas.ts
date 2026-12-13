@@ -40,7 +40,7 @@ function curve(path: XY[], close = false) {
   return d + (close ? "Z" : "L" + point(...last));
 }
 // Trace boundaries of connected raster regions and round only the display geometry.
-function contours(hit: (i: number) => boolean, smooth = true) {
+export function contours(hit: (i: number) => boolean, smooth = true) {
   const lines = new Map<number, number[]>(),
     stride = W + 1;
   const add = (a: number, b: number) => {
