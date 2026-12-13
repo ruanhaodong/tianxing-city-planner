@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import Studio from "../spatial/Studio.vue";
+import { anchors } from "../spatial/graph";
 import { ref, shallowRef, computed } from "vue";
 import { X, Y, W, H, S, at, dist } from "../growth/terrain";
 import { relief } from "../growth/atlas";
@@ -15,6 +17,7 @@ import {
   modes,
   type Mode,
 } from "./maps";
+const space = ref(false);
 const doc = shallowRef(plan(initial)),
   q = ref<Recipe>({ ...initial }),
   mode = ref<Mode>("total");
@@ -156,10 +159,18 @@ async function read() {
 }
 </script>
 <template>
-  <div class="region">
+  <Studio
+    v-if="space"
+    :locations="anchors(doc, selected)"
+    @close="space = false"
+  />
+  <div class="region" v-else>
     <div class="top">
       <strong><i>城</i> 城舆</strong><span>区域规划</span>
       <div class="flex"></div>
+      <button class="chosen" @click="space = true" :disabled="busy">
+        空间设计
+      </button>
       <a href="#growth" @click.prevent="go('growth')">旧版演化</a>
       <a href="#classic" @click.prevent="go('classic')">原版布局</a>
       <input type="file" hidden ref="file" accept=".svg,.json" @change="read" />

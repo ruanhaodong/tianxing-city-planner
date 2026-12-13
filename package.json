@@ -11,14 +11,17 @@
     "test:ui": "node scripts/preview.mjs",
     "growth": "node --import tsx scripts/growth.ts",
     "test:growth-ui": "node scripts/check-growth.mjs",
-    "test:region-ui": "node scripts/check-region.mjs"
+    "test:region-ui": "node scripts/check-region.mjs",
+    "test:space-ui": "node scripts/check-space.mjs"
   },
   "dependencies": {
     "@xmldom/xmldom": "0.9.12",
+    "three": "^0.172.0",
     "vue": "3.5.17"
   },
   "devDependencies": {
     "@types/node": "22.20.5",
+    "@types/three": "^0.172.0",
     "@vitejs/plugin-vue": "5.2.4",
     "playwright": "^1.62.1",
     "tsx": "4.23.15",

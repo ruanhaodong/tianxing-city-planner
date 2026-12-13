@@ -13,4 +13,5 @@ const page = source("index.html")
     (_, f) => "<style>" + source(f) + "</style>",
   );
 if (page.includes("./assets/")) throw Error("离线包有外部资源");
-writeFileSync("dist/城舆.html", page);
+const license = readFileSync("node_modules/three/LICENSE", "utf8");
+writeFileSync("dist/城舆.html", page + "\n<!-- Three.js\n" + license + "\n-->");
