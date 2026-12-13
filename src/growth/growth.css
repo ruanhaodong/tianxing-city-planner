@@ -1,0 +1,273 @@
+.atlas {
+  font-size: 14px;
+}
+.atlas header a {
+  color: #526a5e;
+  margin-right: 12px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 265px 1fr;
+  height: calc(100dvh - 70px);
+}
+.left {
+  border-right: 1px solid var(--line);
+  padding: 20px;
+  overflow: auto;
+}
+.title {
+  font:
+    700 19px Songti SC,
+    serif;
+  letter-spacing: 0.09em;
+  margin: 0 0 14px;
+}
+.lined {
+  border-top: 1px solid var(--line);
+  padding-top: 19px;
+  margin-top: 18px;
+}
+.row,
+.modes,
+.caption,
+.ages {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.row > * {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 3px !important;
+}
+.row input {
+  width: 70px;
+  flex: 1;
+}
+.row select {
+  border: 1px solid var(--line);
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border-radius: 5px;
+  flex: 1.42;
+}
+.param {
+  display: block;
+  margin: 16px 0;
+}
+.param b {
+  float: right;
+  color: #965233;
+}
+.types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.types button {
+  padding: 9px 4px;
+}
+.notes,
+.details {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #687369;
+  margin: 12px 0;
+}
+.place {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding: 16px 0;
+}
+.place .cap {
+  color: var(--brown);
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+.place strong {
+  font:
+    700 22px Songti SC,
+    serif;
+}
+.place p,
+.timeline p {
+  margin: 7px 0 0;
+}
+.place .details {
+  margin: 5px 0;
+}
+.right {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  min-width: 0;
+}
+.modes,
+.caption {
+  padding: 11px 20px;
+}
+.modes button {
+  padding: 5px 15px;
+}
+.sheet {
+  position: relative;
+  overflow: hidden;
+  background: #e9e3c8;
+}
+.sheet svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.sheet svg:active {
+  cursor: grabbing;
+}
+.sheet svg.pin {
+  cursor: crosshair;
+}
+.sheet .busy,
+.sheet .notice {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  background: #193c34;
+  color: #f4edd7;
+  padding: 12px 18px;
+  border-radius: 7px;
+  text-align: center;
+}
+.sheet .busy {
+  pointer-events: none;
+}
+.sheet .notice {
+  top: 16%;
+}
+.sheet [data-house] {
+  cursor: pointer;
+}
+.caption {
+  font-size: 13px;
+  color: #586e60;
+  border-bottom: 1px solid var(--line);
+  min-height: 40px;
+}
+.caption b {
+  color: var(--brown);
+}
+.timeline {
+  padding: 12px 20px;
+}
+.ages button {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid #dddacc;
+  border-radius: 0;
+  padding: 6px;
+  font-weight: 600;
+}
+.ages button.active {
+  color: #884127;
+  border-color: var(--brown);
+  background: #f6edde;
+}
+.ages span {
+  font:
+    13px Georgia,
+    serif;
+  margin-right: 7px;
+  opacity: 0.7;
+}
+@media (max-width: 850px) {
+  .workspace {
+    grid-template-columns: 228px 1fr;
+  }
+  .left {
+    padding: 15px;
+  }
+  .modes {
+    padding: 8px;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .modes button {
+    padding: 5px 8px;
+  }
+  .caption {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 690px) {
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  .right {
+    order: -1;
+    height: 73dvh;
+    min-height: 525px;
+  }
+  .atlas header a {
+    font-size: 12px;
+    margin: 0;
+  }
+  .modes button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .modes label {
+    font-size: 12px;
+  }
+  .modes input {
+    margin: 0;
+  }
+  .caption {
+    font-size: 11px;
+    padding: 7px 10px;
+  }
+  .timeline {
+    padding: 8px;
+  }
+  .timeline p {
+    font-size: 12px;
+    min-height: 39px;
+  }
+  .sheet .zoom {
+    bottom: 5px;
+    right: 6px;
+  }
+  .sheet .zoom button {
+    padding: 4px 8px;
+  }
+  .left {
+    overflow: visible;
+  }
+  .sheet .notice {
+    width: 87%;
+  }
+}
+.right {
+  min-height: 0;
+}
+.sheet svg {
+  position: absolute;
+  inset: 0;
+}
+.sheet {
+  min-height: 0;
+  isolation: isolate;
+}
+.sheet svg > g {
+  isolation: isolate;
+}
+@media (min-width: 691px) {
+  .workspace {
+    grid-template-rows: minmax(0, 1fr);
+  }
+}

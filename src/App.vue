@@ -14,6 +14,10 @@ import {
 } from "./svg";
 import { audit } from "./check";
 import "./style.css";
+function back() {
+  location.hash = "";
+  location.reload();
+}
 const keys = Object.keys(names) as Kind[];
 const initial = keys.find((k) => location.hash === "#" + k) ?? "organic";
 const city = shallowRef(generate(preset(initial))),
@@ -229,7 +233,8 @@ function magnify(f: number, e?: WheelEvent) {
 </script>
 <template>
   <header>
-    <strong><i>城</i> 城舆</strong><span>城市布局实验室</span><em></em>
+    <strong><i>城</i> 城舆</strong><span>城市布局实验室</span
+    ><a href="./城舆.html" @click.prevent="back">聚落演化</a><em></em>
     <input type="file" hidden ref="file" accept=".json,.svg" @change="load" />
     <button @click="file?.click()">导入</button
     ><button @click="save('json')">工程 JSON</button
@@ -372,9 +377,7 @@ function magnify(f: number, e?: WheelEvent) {
           <template v-else>
             <p>
               区内
-              {{
-                city.houses.filter((h) => h.block === ward?.id).length
-              }}
+              {{ city.houses.filter((h) => h.block === ward?.id).length }}
               栋建筑 · 平均标高 {{ center(ward.ring)[2].toFixed(1) }} m
             </p>
             <template v-if="!legacy && ward.zone !== '山林'">

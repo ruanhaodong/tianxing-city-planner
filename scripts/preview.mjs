@@ -13,7 +13,7 @@ try {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.setDefaultTimeout(6500);
-  await page.goto(pathToFileURL("dist/城舆.html").href);
+  await page.goto(pathToFileURL("dist/城舆.html").href + "#classic");
   const click = (name) =>
     page.getByRole("button", { name, exact: true }).click();
   const svg = page.locator("svg");

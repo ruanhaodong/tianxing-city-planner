@@ -8,7 +8,9 @@
     "build": "vue-tsc --noEmit && vite build && node scripts/offline.mjs",
     "test": "node --import tsx --test tests/*.test.ts",
     "generate": "node --import tsx scripts/generate.ts",
-    "test:ui": "node scripts/preview.mjs"
+    "test:ui": "node scripts/preview.mjs",
+    "growth": "node --import tsx scripts/growth.ts",
+    "test:growth-ui": "node scripts/check-growth.mjs"
   },
   "dependencies": {
     "@xmldom/xmldom": "0.9.12",
